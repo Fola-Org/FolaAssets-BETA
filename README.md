@@ -54,6 +54,30 @@ attach this platform's assets, leave it a **full release** (do not tick
 prints the last published pair of each channel before a build, so the
 next free id is always visible there.
 
+## How a Beta is named
+
+The Build workflow's dispatch form composes the version string the
+binaries carry out of four fields:
+
+| Field | Example | What it is |
+| --- | --- | --- |
+| Version String | `0.1.2` | the bare dotted version — nothing else goes here |
+| VersionID | `6` | the track number; the `b<N>` tag's `N` |
+| Channel | `Beta` | this release page |
+| Channel label | `3` | a number or a word that follows the channel; may be empty |
+
+The result is `0.1.2 Beta <Channel label>`:
+
+| Label | Version string | The launcher shows |
+| --- | --- | --- |
+| `3` | `0.1.2 Beta 3` | `v0.1.2 Beta 3 (6)` |
+| *(empty)* | `0.1.2 Beta` | `v0.1.2 Beta (6)` |
+
+**Name the GitHub release with exactly that string** (`0.1.2 Beta 3`) —
+the launcher shows a release's *name* as its version, so the name is what
+users read under "Latest version". The track is shown in parentheses after
+it, `(6)`, and comes from the tag.
+
 ## Moving a Beta to the stable line
 
 A Beta is promoted by publishing the same payload as a new **full
@@ -76,12 +100,16 @@ install (the launcher updater only reads published releases). Publishing
 it is a human's job:
 
 1. open **Releases** on this repository and find the draft (named
-   "FolaMC Beta draft — v<version> id <N> (run #<N>)"), already carrying
-   the run's assets,
+   "FolaMC Beta draft — v<version> id <N> (run #<N>)", the version being
+   the composed string — e.g. `v0.1.2 Beta 3`), already carrying the
+   run's assets,
 2. **set the tag** to `b<N>` (the `N` the run printed as its VersionID),
-3. **leave "Set as a pre-release" unticked** — a pre-release is never
+3. **name the release** with the composed version string exactly as the
+   run printed it (`0.1.2 Beta 3`) — the launcher shows a release's name
+   as its version,
+4. **leave "Set as a pre-release" unticked** — a pre-release is never
    offered as an update,
-4. write the notes and click **Publish release** — GitHub creates the Git
+5. write the notes and click **Publish release** — GitHub creates the Git
    tag and makes everything public in that one click.
 
 The workflow never picks a tag and never publishes anything; it only
